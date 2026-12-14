@@ -1,0 +1,24 @@
+workflows:
+  bodyfuel-ios:
+    name: BodyFuel iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        # Keep aligned with PRODUCT_BUNDLE_IDENTIFIER in project.yml.
+        # Codemagic also matches provisioning profiles for the widget extension.
+        bundle_identifier: com.example.BodyFuel
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Generate Xcode project
+        script: xcodegen generate --spec project.yml
+      - name: Apply signing profiles
+        script: xcode-project use-profiles --project BodyFuel.xcodeproj
+      - name: Build signed IPA
+        script: xcode-project build-ipa --project BodyFuel.xcodeproj --scheme BodyFuel
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log

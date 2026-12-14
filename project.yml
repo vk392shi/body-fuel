@@ -1,0 +1,55 @@
+name: BodyFuel
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  BodyFuel:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+    info:
+      path: App/Info.plist
+      properties:
+        NSHealthShareUsageDescription: "BodyFuel reads sleep, heart rate variability, resting heart rate, and activity to estimate your daily fuel level."
+        NSHealthUpdateUsageDescription: "BodyFuel does not write health data."
+        UILaunchScreen: {}
+    entitlements:
+      path: App/BodyFuel.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.BodyFuel
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
+        CODE_SIGN_ENTITLEMENTS: App/BodyFuel.entitlements
+        HEALTHKIT_ENABLED: YES
+    dependencies:
+      - target: BodyFuelWidget
+        embed: true
+  BodyFuelWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      - path: Shared
+    info:
+      path: Widget/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/BodyFuelWidget.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.BodyFuel.widget
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: Widget/BodyFuelWidget.entitlements
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        INFOPLIST_KEY_CFBundleDisplayName: BodyFuel Widget
